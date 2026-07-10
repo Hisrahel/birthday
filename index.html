@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Parisienne&family=Jost:wght@200;300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    // Defined here (not in script.js) so it exists before any image/video
+    // in the page below has a chance to fail — avoids a race condition.
+    window.__mediaFail = function (el) {
+      var src = el.currentSrc || el.getAttribute("src") || "(no src set)";
+      console.warn("[gallery] failed to load:", src, "— check the filename, folder, and file extension match exactly.");
+      if (el.parentElement) el.parentElement.classList.add("img-missing");
+    };
+  </script>
+</head>
+
+<body data-theme="dark">
+
+  <!-- Full-page background photo. Replace background.jpeg with your own
+       image (a wide, high-res shot works best). A soft tinted overlay
+       sits on top automatically so text stays readable in both themes. -->
+  <div class="bg-photo" style="background-image:url('background.jpeg')"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- ambient petal / light canvas -->
+  <canvas id="petal-canvas"></canvas>
+  <div class="grain"></div>
+
+  <!-- background music - replace music/song.mp3 with your own track -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music/song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- music toggle -->
+  <button id="musicToggle" class="music-toggle" aria-label="Toggle background music">
+    <span class="music-icon note">♪</span>
+    <span class="music-icon muted">♪̸</span>
+  </button>
+
+  <!-- theme toggle -->
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle light and dark mode">
+    <span class="toggle-track">
+      <span class="toggle-icon sun">☀</span>
+      <span class="toggle-icon moon">☾</span>
+      <span class="toggle-thumb"></span>
+    </span>
+  </button>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-glow"></div>
+    <p class="hero-eyebrow hero-anim" style="animation-delay:.15s">a small world, made just for you</p>
+
+    <div class="signature-wrap">
+      <svg id="signatureSvg" viewBox="0 0 600 160" class="signature-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="sigGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ff8fb3" />
+            <stop offset="35%" stop-color="#ff6fa5" />
+            <stop offset="65%" stop-color="#d4af7a" />
+            <stop offset="100%" stop-color="#9b6bd6" />
+          </linearGradient>
+        </defs>
+        <text id="signatureText" x="300" y="105" text-anchor="middle">Ifemi</text>
+      </svg>
+    </div>
+
+    <h1 class="hero-title hero-anim" style="animation-delay:2.9s">
+      Happy Birthday, <br> my <span class="gradient-text">Princess</span><span class="hero-title-accent">.</span>
+    </h1>
+    <p class="hero-sub hero-anim" style="animation-delay:3.15s">July 11th &nbsp;·&nbsp; the day the world got a little
+      softer</p>
+
+    <button class="scroll-cue hero-anim" id="scrollCue" aria-label="Scroll to explore" style="animation-delay:3.4s">
+      <span class="scroll-line"></span>
+      <span>begin</span>
+    </button>
+  </section>
+
+  <!-- ============ LETTER ============ -->
+  <section class="section letter-section">
+    <p class="section-eyebrow reveal">an open letter</p>
+    <div class="letter-card reveal">
+      <p class="letter-mark">"</p>
+      <p class="letter-body">
+        My love, before you were here, I didn't know a person could feel like a season change -
+        like stepping out of somewhere grey into somewhere warm. You did that. Quietly, without
+        trying, you made an ordinary life feel like something worth writing about.
+        <br /><br />
+        Today isn't just the day you were born. It's the day the universe decided to be generous -
+        and it hasn't stopped being generous since, because it gave me you.
+        <br /><br />
+        So here's to you, on your day: may it be as soft and golden as you make every day of mine.
+      </p>
+      <p class="letter-sig">- always, endlessly, yours</p>
+    </div>
+  </section>
+
+  <!-- ============ REASONS (petals) ============ -->
+  <section class="section reasons-section">
+    <p class="section-eyebrow reveal">petals, for every reason</p>
+    <h2 class="section-title reveal">six things I never say enough</h2>
+
+    <div class="petal-grid" id="petalGrid">
+      <!-- populated by JS -->
+    </div>
+  </section>
+
+  <!-- ============ GALLERY: HER ============ -->
+  <section class="section gallery-section">
+    <p class="section-eyebrow reveal">just you</p>
+    <h2 class="section-title reveal">The world's favorite face</h2>
+
+    <!-- Photos live in /image next to this file: 001.jpeg .. 006.jpeg.
+         Click any photo to enlarge it. -->
+    <div class="gallery-viewport reveal">
+      <div class="gallery-track" id="herGalleryTrack">
+        <div class="polaroid" style="--r:-3deg">
+          <div class="polaroid-img">
+            <img src="image/001.jpeg" alt="img" onerror="window.__mediaFail(this)" />
+          </div>
+
+        </div>
+        <div class="polaroid" style="--r:2deg">
+          <div class="polaroid-img">
+            <img src="image/002.jpeg" alt="img" onerror="window.__mediaFail(this)" />
+          </div>
+
+        </div>
+        <div class="polaroid" style="--r:-1.5deg">
+          <div class="polaroid-img">
+            <img src="image/003.jpeg" alt="img" onerror="window.__mediaFail(this)" />
+          </div>
+
+        </div>
+        <div class="polaroid" style="--r:3deg">
+          <div class="polaroid-img">
+            <img src="image/004.jpeg" alt="img" onerror="window.__mediaFail(this)" />
+          </div>
+
+        </div>
+        <div class="polaroid" style="--r:-2.5deg">
+          <div class="polaroid-img">
+            <img src="image/005.jpeg" alt="img" onerror="window.__mediaFail(this)" />
+          </div>
+
+        </div>
+        <div class="polaroid" style="--r:1.5deg">
+          <div class="polaroid-img">
+            <img src="image/006.jpeg" alt="img" onerror="window.__mediaFail(this)" />
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gallery-section">
+    <p class="section-eyebrow reveal">a few frames of us</p>
+    <h2 class="section-title reveal">moments worth keeping</h2>
+
+    <!-- All 4 clips live in /image next to this file: us1.mp4 .. us4.mp4.
+         Click any card to enlarge — videos play with sound. -->
+    <div class="gallery-viewport reveal">
+      <div class="gallery-track" id="usGalleryTrack">
+        <div class="polaroid" style="--r:-3deg">
+          <div class="polaroid-img video-card">
+            <video muted playsinline preload="metadata">
+              <source src="image/us1.mp4" type="video/mp4">
+            </video>
+            <div class="play-badge">▶</div>
+          </div>
+        </div>
+        <div class="polaroid" style="--r:2deg">
+          <div class="polaroid-img video-card">
+            <video src="image/us2.mp4" muted playsinline preload="metadata" data-caption="your favorite laugh"
+              onerror="window.__mediaFail(this)"></video>
+            <div class="play-badge">▶</div>
+          </div>
+        </div>
+        <div class="polaroid" style="--r:-1.5deg">
+          <div class="polaroid-img video-card">
+            <video src="image/us3.mp4" muted playsinline preload="metadata" data-caption="that one road trip"
+              onerror="window.__mediaFail(this)"></video>
+            <div class="play-badge">▶</div>
+          </div>
+        </div>
+        <div class="polaroid" style="--r:3deg">
+          <div class="polaroid-img video-card">
+            <video src="image/us4.mp4" muted playsinline preload="metadata" data-caption="us, always"
+              onerror="window.__mediaFail(this)"></video>
+            <div class="play-badge">▶</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <video id="lightboxVideo" controls playsinline></video>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- ============ POP THE BALLOONS ============ -->
+  <section class="section balloon-section">
+    <p class="section-eyebrow reveal">a little game</p>
+    <h2 class="section-title reveal">pop a balloon, find a wish</h2>
+    <p class="wish-copy reveal">Each one is hiding something sweet. Go on, pop them all.</p>
+    <div class="balloon-field reveal" id="balloonField"><!-- populated by JS --></div>
+  </section>
+
+  <!-- ============ SCRATCH CARD ============ -->
+  <section class="section scratch-section">
+    <p class="section-eyebrow reveal">one more secret</p>
+    <h2 class="section-title reveal">scratch to reveal</h2>
+    <div class="scratch-card reveal" id="scratchCard">
+      <p class="scratch-message" id="scratchMessage">
+        Your wish list: I promise you items number 4, 12, 15 and 20💗
+      </p>
+      <canvas id="scratchCanvas" class="scratch-canvas"></canvas>
+    </div>
+    <p class="scratch-hint reveal">✦ click and drag to scratch it off ✦</p>
+  </section>
+
+  <!-- ============ WISH / CANDLE ============ -->
+  <section class="section wish-section">
+    <p class="section-eyebrow reveal">one wish</p>
+    <h2 class="section-title reveal">make it count</h2>
+    <p class="wish-copy reveal">Close your eyes, make a wish, and blow out the candle.</p>
+
+    <div class="cake-wrap reveal" id="cakeWrap">
+      <svg id="candleSvg" viewBox="0 0 220 260" class="cake-svg">
+        <!-- plate -->
+        <ellipse cx="110" cy="230" rx="95" ry="14" fill="url(#plateGrad)" />
+        <!-- cake tiers -->
+        <rect x="35" y="150" width="150" height="70" rx="10" fill="url(#cakeGrad1)" />
+        <rect x="55" y="100" width="110" height="60" rx="9" fill="url(#cakeGrad2)" />
+        <!-- drips -->
+        <path d="M35 160 q10 20 0 30 M70 150 q8 18 -2 28 M150 150 q10 18 0 28 M185 160 q-10 20 0 30" stroke="#e8b4a0"
+          stroke-width="4" fill="none" stroke-linecap="round" opacity="0.55" />
+        <!-- candle -->
+        <rect x="103" y="55" width="14" height="50" rx="4" fill="url(#candleGrad)" />
+        <g id="flameGroup" class="flame-group">
+          <ellipse cx="110" cy="48" rx="7" ry="14" fill="url(#flameGrad)" class="flame" />
+          <ellipse cx="110" cy="52" rx="3.4" ry="7" fill="#fff3d6" class="flame-core" />
+        </g>
+        <defs>
+          <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--gold)" stop-opacity="0.35" />
+            <stop offset="1" stop-color="var(--gold)" stop-opacity="0.05" />
+          </linearGradient>
+          <linearGradient id="cakeGrad1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--rose-light)" />
+            <stop offset="1" stop-color="var(--rose)" />
+          </linearGradient>
+          <linearGradient id="cakeGrad2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--blush)" />
+            <stop offset="1" stop-color="var(--rose-light)" />
+          </linearGradient>
+          <linearGradient id="candleGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="var(--gold)" />
+            <stop offset="1" stop-color="var(--gold-dark)" />
+          </linearGradient>
+          <radialGradient id="flameGrad" cx="0.5" cy="0.6" r="0.6">
+            <stop offset="0" stop-color="#ffe9b0" />
+            <stop offset="0.6" stop-color="#f4a25a" />
+            <stop offset="1" stop-color="#e8536a" />
+          </radialGradient>
+        </defs>
+      </svg>
+      <p class="cake-hint" id="cakeHint">click the flame to blow it out ✦</p>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="closing-section">
+    <div class="closing-glow"></div>
+    <p class="closing-eyebrow reveal-fade">before you go</p>
+    <h2 class="closing-title reveal-fade">happy birthday, my forever favorite person.</h2>
+    <p class="closing-sub reveal-fade">Here's to another year of choosing each other. I love you - today, and every
+      ordinary day after.</p>
+    <button class="closing-btn reveal-fade" id="replayBtn">✦ once more, for luck ✦</button>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
